@@ -20,6 +20,8 @@ from app.calculation import (
     SubtractCalculation,
     MultiplyCalculation,
     DivideCalculation,
+    ModulusCalculation,
+    LogarithmCalculation,
     Calculation
 )
 
@@ -322,7 +324,7 @@ def test_factory_create_unsupported_calculation():
     # Arrange
     a = 10.0
     b = 5.0
-    unsupported_type = 'modulus'  # An unsupported calculation type
+    unsupported_type = 'foobar'  # An unsupported calculation type
 
     # Act & Assert
     with pytest.raises(ValueError) as exc_info:
@@ -570,3 +572,35 @@ def test_calculation_str_parameterized(
 
     # Assert: Verify the string representation matches the expected format
     assert calc_str == expected_str
+
+
+def test_factory_creates_modulus_calculation():
+    """
+    Test that CalculationFactory creates a ModulusCalculation instance.
+    """
+    # Arrange
+    a = 10.0
+    b = 3.0
+
+    # Act
+    calc = CalculationFactory.create_calculation('modulus', a, b)
+
+    # Assert
+    assert isinstance(calc, ModulusCalculation)
+    assert calc.execute() == 1.0
+
+
+def test_factory_creates_log_calculation():
+    """
+    Test that CalculationFactory creates a LogarithmCalculation instance.
+    """
+    # Arrange
+    a = 8.0
+    b = 2.0
+
+    # Act
+    calc = CalculationFactory.create_calculation('log', a, b)
+
+    # Assert
+    assert isinstance(calc, LogarithmCalculation)
+    assert calc.execute() == 3.0
