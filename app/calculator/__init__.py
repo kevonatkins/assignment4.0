@@ -33,6 +33,10 @@ Usage:
         subtract  : Subtracts the second number from the first.
         multiply  : Multiplies two numbers.
         divide    : Divides the first number by the second.
+        power     : Raises the first number to the power of the second.
+        modulus   : Returns the remainder of dividing the first number by the second.
+        log       : Logarithm of the first number with base of the second.
+
 
 Special Commands:
     help      : Display this help message.
