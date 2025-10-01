@@ -1,4 +1,5 @@
 # operations.py
+import math
 
 class Operation:
     """
@@ -131,5 +132,49 @@ class Operation:
             # Checks if the divisor is zero to prevent undefined division.
             raise ValueError("Division by zero is not allowed.")  # Raises an error if division by zero is attempted.
         return a / b  # Divides `a` by `b` and returns the quotient.
+    
+    @staticmethod
+    def power(base: float, exponent: float) -> float:
+        """
+        Raises a floating-point `base` to a floating-point `exponent` and returns the result.
+
+        **Parameters:**
+        - `base (float)`: The number to be raised.
+        - `exponent (float)`: The power to raise `base` to.
+        
+        **Returns:**
+        - `float`: `base` raised to the power of `exponent`.
+
+        **Example:**
+        >>> Operation.power(2.0, 3.0)
+        8.0
+
+        **Advantages of Static Methods in Utility Classes:**
+        - Static methods in utility classes like this one provide simple access to functions 
+          without requiring an instance of the class. This reduces overhead and makes 
+          the methods easily reusable in other parts of the program.
+        """
+        return base ** exponent  # Exponentiation
+    
+    @staticmethod
+    def modulus(a: float, b: float) -> float:
+        """
+        Returns the modulus (remainder) of dividing a by b.
+        """
+        if b == 0:
+            raise ValueError("Modulus by zero is not allowed.")
+        return a % b
+
+    @staticmethod
+    def logarithm(a: float, b: float) -> float:
+        """
+        Returns the logarithm of a with base b.
+        """
+        if a <= 0:
+            raise ValueError("Logarithm is undefined for non-positive numbers.")
+        if b <= 0 or b == 1:
+            raise ValueError("Logarithm base must be positive and not equal to 1.")
+        return math.log(a, b)
+
 
     
