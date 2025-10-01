@@ -361,4 +361,104 @@ def test_operations_invalid_input_types(calc_method, a, b, expected_exception):
     with pytest.raises(expected_exception):
         calc_method(a, b)
 
+def test_power_positive():
+    """
+    Test the multiplication method with two positive numbers.
+    
+    This test verifies that multiplying two positive numbers returns the correct product.
+    """
+    # Arrange
+    a = 2.0
+    b = 2.0
+    expected_result = 4.0
 
+    # Act
+    result = Operation.power(a, b)
+
+    # Assert
+    assert result == expected_result, f"Expected {a} * {b} to be {expected_result}, got {result}"
+
+
+# -----------------------------------------------------------------------------------
+# Test Modulus Method
+# -----------------------------------------------------------------------------------
+
+def test_modulus_positive():
+    """
+    Test the modulus method with two positive numbers.
+    """
+    # Arrange
+    a = 10.0
+    b = 3.0
+    expected_result = 1.0
+
+    # Act
+    result = Operation.modulus(a, b)
+
+    # Assert
+    assert result == expected_result, f"Expected {a} % {b} to be {expected_result}, got {result}"
+
+
+def test_modulus_by_zero():
+    """
+    Test the modulus method when divisor is zero.
+    """
+    # Arrange
+    a = 10.0
+    b = 0.0
+
+    # Act & Assert
+    import pytest
+    with pytest.raises(ValueError) as exc_info:
+        Operation.modulus(a, b)
+    assert str(exc_info.value) == "Modulus by zero is not allowed."
+
+
+# -----------------------------------------------------------------------------------
+# Test Logarithm Method
+# -----------------------------------------------------------------------------------
+
+def test_logarithm_positive():
+    """
+    Test the logarithm method with valid inputs.
+    """
+    # Arrange
+    a = 8.0
+    b = 2.0
+    expected_result = 3.0
+
+    # Act
+    result = Operation.logarithm(a, b)
+
+    # Assert
+    assert result == expected_result, f"Expected log base {b} of {a} to be {expected_result}, got {result}"
+
+
+def test_logarithm_invalid_number():
+    """
+    Test the logarithm method with invalid (non-positive) number.
+    """
+    # Arrange
+    a = -5.0
+    b = 2.0
+
+    # Act & Assert
+    import pytest
+    with pytest.raises(ValueError) as exc_info:
+        Operation.logarithm(a, b)
+    assert str(exc_info.value) == "Logarithm is undefined for non-positive numbers."
+
+
+def test_logarithm_invalid_base():
+    """
+    Test the logarithm method with invalid base (<=0 or ==1).
+    """
+    # Arrange
+    a = 8.0
+    b = 1.0
+
+    # Act & Assert
+    import pytest
+    with pytest.raises(ValueError) as exc_info:
+        Operation.logarithm(a, b)
+    assert str(exc_info.value) == "Logarithm base must be positive and not equal to 1."
